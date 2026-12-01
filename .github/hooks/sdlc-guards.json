@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "./.github/hooks/guard-git.sh",
+        "powershell": "./.github/hooks/guard-git.ps1",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

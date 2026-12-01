@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>To-Do</h1>
+
+    <form id="task-form" novalidate>
+      <input id="task-title" type="text" placeholder="Task title" maxlength="200" aria-label="Task title" required>
+      <textarea id="task-description" placeholder="Description (optional)" maxlength="1000" aria-label="Task description" rows="2"></textarea>
+      <button type="submit" id="submit-button">Add task</button>
+      <button type="button" id="cancel-button" hidden>Cancel</button>
+    </form>
+
+    <p id="message" role="alert" hidden></p>
+    <p id="empty" hidden>No tasks yet.</p>
+    <ul id="task-list"></ul>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
