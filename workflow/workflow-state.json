@@ -1,0 +1,53 @@
+{
+  "projectName": "To-Do Management Application",
+  "userRequest": "Run the SDLC for Jira story CC-1 (To-Do Management Application)",
+  "mode": "IMPLEMENT",
+  "currentStage": "8-pull-request",
+  "stages": {
+    "1-requirements":  { "status": "completed", "agent": "requirements",   "artifact": "docs/requirements.md",          "approvedAt": "2026-12-01T14:58:00+05:30" },
+    "2-architecture":  { "status": "completed", "agent": "architecture",   "artifact": "docs/architecture.md",          "approvedAt": "2026-12-01T15:05:00+05:30" },
+    "3-design-review": { "status": "completed", "agent": "design-review",  "artifact": "docs/design-review.md",         "approvedAt": "2026-12-01T15:12:00+05:30" },
+    "4-planning":      { "status": "completed", "agent": "planning",       "artifact": "docs/impl-plan.md",             "approvedAt": "2026-12-01T15:20:00+05:30" },
+    "5-implementation":{ "status": "completed", "agent": "implementation", "artifact": "source code per architecture",  "approvedAt": "2026-12-01T15:45:00+05:30" },
+    "6-code-review":   { "status": "completed", "agent": "code-review",    "artifact": "docs/code-review.md",           "approvedAt": "2026-12-01T16:10:00+05:30" },
+    "7-verification":  { "status": "completed", "agent": "verification",   "artifact": "docs/verification-report.md",   "approvedAt": "2026-12-01T16:30:00+05:30" },
+    "8-pull-request":  { "status": "running", "agent": "pr",             "artifact": "pull request",                  "approvedAt": null }
+  },
+  "_statusValues": ["pending", "running", "awaiting_approval", "completed", "blocked", "failed"],
+  "approvals": [
+    { "stage": "plan", "approvedAt": "2026-12-01T14:50:00+05:30", "userWords": "approvePlan=true (ASK form response)" },
+    { "stage": "7-verification", "approvedAt": "2026-12-01T16:30:00+05:30", "userWords": "approveStage7=true" },
+    { "stage": "6-code-review", "approvedAt": "2026-12-01T16:10:00+05:30", "userWords": "applyCR01..CR04=true; approveStage6=true" },
+    { "stage": "5-implementation", "approvedAt": "2026-12-01T15:45:00+05:30", "userWords": "approveStage5=true; approveTestScript=true (npm test = node --test)" },
+    { "stage": "4-planning", "approvedAt": "2026-12-01T15:20:00+05:30", "userWords": "approveStage4=true" },
+    { "stage": "3-design-review", "approvedAt": "2026-12-01T15:12:00+05:30", "userWords": "approveStage3=true; all recommendations accepted" },
+    { "stage": "2-architecture", "approvedAt": "2026-12-01T15:05:00+05:30", "userWords": "approveStage2=true" },
+    { "stage": "1-requirements", "approvedAt": "2026-12-01T14:58:00+05:30", "userWords": "approveStage1=true; Q-01 200/1000, Q-02 port 3000, Q-03 oldest first" }
+  ],
+  "decisions": [
+    { "id": "D-01", "decision": "Storage: JSON file (persistent)", "source": "user" },
+    { "id": "D-02", "decision": "HTTP layer: built-in node:http, zero external dependencies", "source": "user" },
+    { "id": "D-03", "decision": "App code location: todo-app/ inside Copilot_Capstone", "source": "user" },
+    { "id": "D-04", "decision": "Git plan: initial commit on main, then feature branch and PR; authorization still requested separately at Stage 8", "source": "user" },
+    { "id": "D-05", "decision": "Backend Node.js REST, frontend HTML/CSS/JS, unit tests only, no authentication (from Jira CC-1)", "source": "CC-1" },
+    { "id": "D-06", "decision": "Limits: title max 200, description max 1000; default port 3000; list ordered oldest first", "source": "user" },
+    { "id": "D-07", "decision": "Design review DR-01..DR-07 and DR-09 applied to architecture (in-memory store with serialized mutations, bind 127.0.0.1, no CORS, fail-fast on corrupt file, 400 malformed JSON, 404 unknown id, PUT ignores status, engines>=18); DR-08 accepted as limitation", "source": "user" }
+  ],
+  "openQuestions": [],
+  "implementationTasks": [
+    { "id": "T-01", "title": "Scaffold project", "dependsOn": [], "status": "done" },
+    { "id": "T-02", "title": "validation.js and typed errors", "dependsOn": ["T-01"], "status": "done" },
+    { "id": "T-03", "title": "taskStore.js", "dependsOn": ["T-01"], "status": "done" },
+    { "id": "T-04", "title": "taskService.js", "dependsOn": ["T-02", "T-03"], "status": "done" },
+    { "id": "T-05", "title": "app.js router and static serving", "dependsOn": ["T-04"], "status": "done" },
+    { "id": "T-06", "title": "server.js entry point", "dependsOn": ["T-05"], "status": "done" },
+    { "id": "T-07", "title": "Frontend UI", "dependsOn": ["T-05"], "status": "done" },
+    { "id": "T-08", "title": "validation tests", "dependsOn": ["T-02"], "status": "done" },
+    { "id": "T-09", "title": "taskStore tests", "dependsOn": ["T-03"], "status": "done" },
+    { "id": "T-10", "title": "taskService tests", "dependsOn": ["T-04"], "status": "done" },
+    { "id": "T-11", "title": "todo-app README", "dependsOn": ["T-06", "T-07"], "status": "done" }
+  ],
+  "verification": { "status": "passed", "buildPassed": null, "testsPassed": true, "lastRunAt": "2026-12-01T16:25:00+05:30" },
+  "gitAuthorization": { "commit": true, "push": true, "createPr": true },
+  "pullRequest": { "url": null, "number": null }
+}
