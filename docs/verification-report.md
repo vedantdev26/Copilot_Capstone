@@ -8,7 +8,7 @@ Windows, Node v26.13.1, npm 12.2.3. No external dependencies. The server was run
 ## 2. Checks Executed
 | Check | Command | Exit status | Result | Notes |
 |---|---|---|---|---|
-| Unit and handler tests | `npm test` (in `todo-app`) | 0 | Passed | 41 tests, 41 pass, 0 fail |
+| Unit and handler tests | `npm test` (in `todo-app`) | 0 | Passed | 47 tests, 47 pass, 0 fail |
 | Live end-to-end checks | Harness started the real `src/server.js` as a child process and called it over HTTP and raw TCP | 0 | Passed | 37 of 37 checks passed |
 | Build | Not applicable | - | Not run | No build step; the app is plain Node |
 | Browser UI check | - | - | Not run | The UI is not tested in a browser. The HTML, CSS and JS are only confirmed to be served with the correct headers. |

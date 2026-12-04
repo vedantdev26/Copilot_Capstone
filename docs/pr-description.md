@@ -12,7 +12,7 @@ Adds a reusable, technology-independent Agentic SDLC framework for GitHub Copilo
 - Design-review and code-review findings (DR-01 to DR-09, CR-01 to CR-04) are resolved; DR-08 is kept as a documented limitation.
 
 ## Test Evidence
-- `npm test` in `todo-app`: 41 tests, 41 passed, 0 failed.
+- `npm test` in `todo-app`: 47 tests, 47 passed, 0 failed.
 - Live end-to-end run against the real server: 37 of 37 checks passed (all endpoints, validation and error codes, concurrency, restart persistence, corrupt data file, port conflict, malformed URL). See `docs/verification-report.md`.
 
 ## Known Limitations

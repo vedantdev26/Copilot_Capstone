@@ -34,7 +34,7 @@ Initial verdict: **Changes required**. All four findings were approved for fixin
 | CR-02 | Fixed | New `tests/app.test.js` with 11 handler tests (routing, status codes, 400/404/405/413/415/500, security headers, static serving, path traversal, no CORS). |
 | CR-03 | Fixed | Port-in-use now prints `Failed to start: listen EADDRINUSE ...` and exits 1 (live re-check). |
 | CR-04 | Fixed | `sendError` now reuses `sendJson` with extra headers. |
-`npm test`: 41 tests, 41 pass, 0 fail.
+`npm test`: 47 tests, 47 pass, 0 fail.
 
 ## 6. Approval
 Approved by the user on 2026-12-01 (fixes CR-01 to CR-04 and Stage 6).

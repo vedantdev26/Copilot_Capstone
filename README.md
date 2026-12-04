@@ -41,6 +41,9 @@ The PR agent first prepares the changelog and PR description for your approval. 
 - Hooks are a safety net: they match tool and command text and can be bypassed by indirect commands. Agent rules are the primary control.
 - The `agents:` frontmatter, agent hand-offs and the structured question tool depend on your Copilot surface and version; verify in your environment. The Orchestrator falls back to asking in chat.
 - The hook input format (`toolName`) is an assumption until confirmed in a live session.
+- Only the PowerShell guard (`.github/hooks/test-guard.ps1`) has a self-test; `guard-git.sh` is untested.
+- MCP servers are not part of this repo. Configure the GitHub MCP (personal access token via the `GITHUB_PERSONAL_ACCESS_TOKEN` environment variable, never committed) and the Atlassian MCP in your own VS Code `mcp.json` before running `/start-sdlc`.
+- The To-Do app is a single-user demo with a JSON-file store and no authentication.
 
 ## Notes
 - Prompt files and handoffs are VS Code features; hooks run in the Copilot CLI/cloud agent and VS Code preview. Verify support in your surface.
