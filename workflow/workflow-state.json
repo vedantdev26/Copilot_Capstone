@@ -11,11 +11,12 @@
     "5-implementation":{ "status": "completed", "agent": "implementation", "artifact": "source code per architecture",  "approvedAt": "2026-12-01T15:45:00+05:30" },
     "6-code-review":   { "status": "completed", "agent": "code-review",    "artifact": "docs/code-review.md",           "approvedAt": "2026-12-01T16:10:00+05:30" },
     "7-verification":  { "status": "completed", "agent": "verification",   "artifact": "docs/verification-report.md",   "approvedAt": "2026-12-01T16:30:00+05:30" },
-    "8-pull-request":  { "status": "running", "agent": "pr",             "artifact": "pull request",                  "approvedAt": null }
+    "8-pull-request":  { "status": "completed", "agent": "pr",             "artifact": "pull request",                  "approvedAt": "2026-12-04T17:35:00+05:30" }
   },
   "_statusValues": ["pending", "running", "awaiting_approval", "completed", "blocked", "failed"],
   "approvals": [
     { "stage": "plan", "approvedAt": "2026-12-01T14:50:00+05:30", "userWords": "approvePlan=true (ASK form response)" },
+    { "stage": "8-pull-request", "approvedAt": "2026-12-04T17:35:00+05:30", "userWords": "commit=true; push=true; createPR=true (PR #1 created, not merged; flags reset to false)" },
     { "stage": "7-verification", "approvedAt": "2026-12-01T16:30:00+05:30", "userWords": "approveStage7=true" },
     { "stage": "6-code-review", "approvedAt": "2026-12-01T16:10:00+05:30", "userWords": "applyCR01..CR04=true; approveStage6=true" },
     { "stage": "5-implementation", "approvedAt": "2026-12-01T15:45:00+05:30", "userWords": "approveStage5=true; approveTestScript=true (npm test = node --test)" },
@@ -48,6 +49,6 @@
     { "id": "T-11", "title": "todo-app README", "dependsOn": ["T-06", "T-07"], "status": "done" }
   ],
   "verification": { "status": "passed", "buildPassed": null, "testsPassed": true, "lastRunAt": "2026-12-01T16:25:00+05:30" },
-  "gitAuthorization": { "commit": true, "push": true, "createPr": true },
-  "pullRequest": { "url": null, "number": null }
+  "gitAuthorization": { "commit": false, "push": false, "createPr": false },
+  "pullRequest": { "url": "https://github.com/vedantdev26/Copilot_Capstone/pull/1", "number": 1 }
 }

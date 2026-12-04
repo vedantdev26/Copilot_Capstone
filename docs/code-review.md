@@ -1,6 +1,6 @@
 # Code Review
 
-> Status: Proposed (awaiting approval). Owner: Code Review Agent. Reviewed: all files in `todo-app/` against approved requirements, architecture, design review and impl-plan.
+> Status: Approved (2026-12-01); all findings resolved. Owner: Code Review Agent. Reviewed: all files in `todo-app/` against approved requirements, architecture, design review and impl-plan.
 
 ## 1. Scope
 `src/` (errors, validation, taskStore, taskService, app, server), `public/` (index.html, styles.css, app.js), `tests/` and `package.json`. Evidence: 30 unit tests pass; the crash in CR-01 was reproduced against a running server.
@@ -37,4 +37,4 @@ Initial verdict: **Changes required**. All four findings were approved for fixin
 `npm test`: 41 tests, 41 pass, 0 fail.
 
 ## 6. Approval
-Pending user approval of the fixes.
+Approved by the user on 2026-12-01 (fixes CR-01 to CR-04 and Stage 6).

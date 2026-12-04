@@ -1,6 +1,6 @@
 # Requirements
 
-> Status: Proposed (awaiting approval). Owner: Requirements Agent. Source: Jira CC-1 "To-Do Management Application" and user decisions D-01 to D-05.
+> Status: Approved (2026-12-01). Owner: Requirements Agent. Source: Jira CC-1 "To-Do Management Application" and user decisions D-01 to D-05.
 
 ## 1. Overview
 A simple To-Do application that lets a user manage daily tasks through a web interface and a REST API: create, view, update, complete/uncomplete and delete tasks, so the user can organize work and track completion.
@@ -59,4 +59,4 @@ Authentication, multi-user support, due dates, tags, sorting/filtering, paginati
 - Q-03: Should the list endpoint return tasks in creation order (oldest first)? Assumed yes.
 
 ## 9. Approval
-Pending user approval.
+Approved by the user on 2026-12-01 (limits 200/1000, port 3000, oldest first). See `workflow/workflow-state.json`.

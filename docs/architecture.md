@@ -77,4 +77,4 @@ Static: `GET /` serves `public/index.html`; other files only from `public/`.
 | NFR-07, NFR-08, NFR-09 | all, README, C-06 |
 
 ## 8. Approval
-Pending user approval.
+Approved by the user on 2026-12-01; updated after design review (DR-01 to DR-07 and DR-09 applied, DR-08 accepted as a limitation).

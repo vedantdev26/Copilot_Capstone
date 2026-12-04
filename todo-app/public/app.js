@@ -9,7 +9,38 @@ const list = document.getElementById('task-list');
 const emptyNote = document.getElementById('empty');
 const message = document.getElementById('message');
 
+const emptyText = document.getElementById('empty-text');
+const progressLabel = document.getElementById('progress-label');
+const progressPercent = document.getElementById('progress-percent');
+const progressBar = document.getElementById('progress-bar');
+const progressFill = document.getElementById('progress-fill');
+const chips = document.querySelectorAll('.chip');
+const themeToggle = document.getElementById('theme-toggle');
+
 let editingId = null;
+let filter = 'all';
+let allTasks = [];
+
+document.getElementById('today').textContent = new Date().toLocaleDateString(undefined, {
+  weekday: 'long', month: 'long', day: 'numeric',
+});
+
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  document.documentElement.dataset.theme = savedTheme;
+} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  document.documentElement.dataset.theme = 'dark';
+}
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+});
+
+chips.forEach((chip) => chip.addEventListener('click', () => {
+  filter = chip.dataset.filter;
+  render();
+}));
 
 function showMessage(text) {
   message.textContent = text || '';
@@ -77,34 +108,39 @@ function renderTask(task) {
     item.classList.add('completed');
   }
 
+  const body = document.createElement('div');
+  body.className = 'body';
+
   const title = document.createElement('div');
   title.className = 'title';
   title.textContent = task.title;
-  item.appendChild(title);
+  body.appendChild(title);
 
   if (task.description) {
     const description = document.createElement('p');
     description.className = 'description';
     description.textContent = task.description;
-    item.appendChild(description);
+    body.appendChild(description);
   }
 
   const meta = document.createElement('div');
   meta.className = 'meta';
-  meta.textContent = `${task.status} · created ${new Date(task.createdAt).toLocaleString()}`;
-  item.appendChild(meta);
+  meta.textContent = `Created ${new Date(task.createdAt).toLocaleString()}`;
+  body.appendChild(meta);
 
   const nextStatus = task.status === 'completed' ? 'pending' : 'completed';
+  const check = button('✓', 'check', () =>
+    run(() => api('PATCH', `/api/tasks/${task.id}/status`, { status: nextStatus })),
+  );
+  check.setAttribute('aria-label', task.status === 'completed' ? 'Mark as pending' : 'Mark as completed');
+  item.appendChild(check);
+  item.appendChild(body);
+
   const actions = document.createElement('div');
   actions.className = 'actions';
+  actions.appendChild(button('Edit', 'act', () => startEdit(task)));
   actions.appendChild(
-    button(task.status === 'completed' ? 'Mark pending' : 'Mark completed', '', () =>
-      run(() => api('PATCH', `/api/tasks/${task.id}/status`, { status: nextStatus })),
-    ),
-  );
-  actions.appendChild(button('Edit', 'secondary', () => startEdit(task)));
-  actions.appendChild(
-    button('Delete', 'danger', () =>
+    button('Delete', 'act danger', () =>
       run(async () => {
         await api('DELETE', `/api/tasks/${task.id}`);
         if (editingId === task.id) {
@@ -117,10 +153,29 @@ function renderTask(task) {
   return item;
 }
 
+function render() {
+  const done = allTasks.filter((t) => t.status === 'completed').length;
+  const total = allTasks.length;
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  progressLabel.textContent = `${done} of ${total} done`;
+  progressPercent.textContent = `${percent}%`;
+  progressBar.setAttribute('aria-valuenow', String(percent));
+  progressFill.style.width = `${percent}%`;
+
+  document.getElementById('count-all').textContent = total;
+  document.getElementById('count-pending').textContent = total - done;
+  document.getElementById('count-completed').textContent = done;
+  chips.forEach((chip) => chip.classList.toggle('active', chip.dataset.filter === filter));
+
+  const visible = filter === 'all' ? allTasks : allTasks.filter((t) => t.status === filter);
+  list.replaceChildren(...visible.map(renderTask));
+  emptyNote.hidden = visible.length > 0;
+  emptyText.textContent = total === 0 ? 'No tasks yet.' : 'Nothing here.';
+}
+
 async function refresh() {
-  const tasks = await api('GET', '/api/tasks');
-  list.replaceChildren(...tasks.map(renderTask));
-  emptyNote.hidden = tasks.length > 0;
+  allTasks = await api('GET', '/api/tasks');
+  render();
 }
 
 form.addEventListener('submit', (event) => {

@@ -30,10 +30,19 @@ A technology-independent multi-agent framework. An **Orchestrator** agent takes 
 - `.github/instructions/`, `.github/copilot-instructions.md` rules.
 - `.github/prompts/` slash commands (VS Code).
 - `.github/skills/` stage procedures.
-- `.github/hooks/` `preToolUse` guard that blocks commit/push/PR/merge unless authorized in `gitAuthorization`, and always blocks merge.
-- `docs/` stage artifacts (templates until a run fills them). `workflow/workflow-state.json` is persistent state.
+- `.github/hooks/` `preToolUse` guard that blocks commit/push/PR/merge unless authorized in `gitAuthorization`, and always blocks merge. Run `./.github/hooks/test-guard.ps1` to self-test it (PowerShell).
+- `docs/` stage artifacts, `CHANGELOG.md`, and `docs/pr-description.md` (written by the PR agent). `workflow/workflow-state.json` is persistent state.
+- `todo-app/` is the example project built by running the framework on Jira story CC-1 (see `todo-app/README.md`).
+
+## PR stage
+The PR agent first prepares the changelog and PR description for your approval. You then authorize commit, push and PR creation separately; each flag in `gitAuthorization` is set only on your consent and reset to `false` once the PR exists. The PR is never merged automatically.
+
+## Known limitations
+- Hooks are a safety net: they match tool and command text and can be bypassed by indirect commands. Agent rules are the primary control.
+- The `agents:` frontmatter, agent hand-offs and the structured question tool depend on your Copilot surface and version; verify in your environment. The Orchestrator falls back to asking in chat.
+- The hook input format (`toolName`) is an assumption until confirmed in a live session.
 
 ## Notes
 - Prompt files and handoffs are VS Code features; hooks run in the Copilot CLI/cloud agent and VS Code preview. Verify support in your surface.
 - Hook guard scripts are a safety net; agent restrictions are guidance plus the `tools` lists.
-- Starting a new project: reset `workflow/workflow-state.json` and the `docs/` templates.
+- Starting a new project: reset `workflow/workflow-state.json` (run `./workflow/reset-state.ps1`) and restore the `docs/` templates.

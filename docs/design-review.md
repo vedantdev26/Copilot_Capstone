@@ -1,6 +1,6 @@
 # Design Review
 
-> Status: Proposed (awaiting approval). Owner: Design Review Agent. Reviewed: docs/architecture.md against docs/requirements.md.
+> Status: Approved (2026-12-01). Owner: Design Review Agent. Reviewed: docs/architecture.md against docs/requirements.md.
 
 ## 1. Scope
 Architecture soundness, security, scalability, reliability and completeness for the To-Do app. All 20 requirements map to a component; no coverage gaps found.
